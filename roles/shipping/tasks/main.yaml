@@ -67,7 +67,7 @@
       state: present    
 - name: Import shipping database files
   ansible.builtin.shell: |
-  mysql -h {{ MYSQL_HOST }} -uroot -p'RoboShop@1' < {{ item }}:
+    mysql -h mysql-dev.daws880s.online -uroot -p'RoboShop@1' < {{ item }}
   loop:
   - /app/db/schema.sql
   - /app/db/app-user.sql
