@@ -29,12 +29,12 @@
     name: all
     login_host: "{{ MYSQL_HOST }}"
     login_user: root
-    login_password: "{{ MYSQL_ROOT_PASSWORD }}"
+    login_password: RoboShop@1
     target: "{{ item }}"
   loop:
-  - /app/db/schema.sql
-  - /app/db/app-user.sql 
-  - /app/db/master-data.sql
+    - /app/db/schema.sql
+    - /app/db/app-user.sql 
+    - /app/db/master-data.sql
 
 - name: restarting the shipping
   ansible.builtin.service:
