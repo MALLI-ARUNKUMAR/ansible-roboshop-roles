@@ -1,16 +1,13 @@
-  - name: install maven and mysql
+  - name: install maven
     ansible.builtin.dnf:
-      name: "{{ item }}"
+      name: maven
       state: present
-    loop:
-    - maven
-    - mysql
-  - name: installing the dependices
-    ansible.builtin.command: mvn clean package
+  - name: installing the dependencies
+    ansible.builtin.command: mvn clean package 
     args:
-      chdir: /app
-
-  - name: installing the dependices
-    ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar 
+        chdir: /app
+  - name: moving the filr
+    ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar  
     args:
-      chdir: /app  
+        chdir: /app 
+  - name: copying the systemfile    
