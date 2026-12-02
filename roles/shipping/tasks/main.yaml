@@ -65,14 +65,18 @@
   ansible.builtin.dnf:
       name: python3-PyMySQL
       state: present    
-- name: Import shipping database files
-  ansible.builtin.shell: |
-    mysql -h mysql-dev.daws880s.online -uroot -p'RoboShop@1' < {{ item }}
+- name: load the database
+  community.mysql.mysql_db:
+      name: all
+      state: import
+      login_host: "{{ MYSQL_HOST }}"
+      login_user: root
+      login_password: "RoboShop@1"
+      target: "{{ item }}"
   loop:
-  - /app/db/schema.sql
-  - /app/db/app-user.sql
-  - /app/db/master-data.sql
-
+    - /app/db/schema.sql
+    - /app/db/app-user.sql 
+    - /app/db/master-data.sql
 - name: restarting the shipping
   ansible.builtin.service:
       state: restarted
