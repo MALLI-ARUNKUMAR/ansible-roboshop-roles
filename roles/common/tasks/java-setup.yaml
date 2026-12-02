@@ -2,7 +2,7 @@
     ansible.builtin.dnf:
       name: maven
       state: present
-      
+
   - name: installing the dependencies
     ansible.builtin.command: mvn clean package 
     args:
@@ -13,7 +13,4 @@
     args:
         chdir: /app 
 
-  - name: install python mysql dependencies
-    ansible.builtin.dnf:
-      name: python3-PyMySQL
-      state: present   
+    
