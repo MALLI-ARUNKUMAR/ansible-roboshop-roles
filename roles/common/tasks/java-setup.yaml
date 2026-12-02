@@ -2,12 +2,18 @@
     ansible.builtin.dnf:
       name: maven
       state: present
+      
   - name: installing the dependencies
     ansible.builtin.command: mvn clean package 
     args:
         chdir: /app
+
   - name: moving the file
     ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar  
     args:
         chdir: /app 
-  - name: copying the systemfile    
+
+  - name: install python mysql dependencies
+    ansible.builtin.dnf:
+      name: python3-PyMySQL
+      state: present   
