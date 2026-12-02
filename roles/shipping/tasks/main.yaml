@@ -14,17 +14,18 @@
   ansible.builtin.dnf:
       name: mysql
       state: present
-
-       
-  
-- name: import shipping data
+- name: install python mysql dependencies
+  ansible.builtin.dnf:
+      name: python3-PyMySQL
+      state: present    
+- name: load the database
   community.mysql.mysql_db:
-    state: import
-    name: all
-    login_host: "{{ MYSQL_HOST }}"
-    login_user: root
-    login_password: RoboShop@1
-    target: "{{ item }}"
+      name: all
+      state: import
+      login_host: "{{ MYSQL_HOST }}"
+      login_user: root
+      login_password: RoboShop@1
+      target: "{{ item }}"
   loop:
     - /app/db/schema.sql
     - /app/db/app-user.sql 
