@@ -10,21 +10,20 @@
   ansible.builtin.import_role:
     name: common
     tasks_from: system-setup.yaml
-- name: import shipping data
+- name: load the database
   community.mysql.mysql_db:
-      state: import
       name: all
+      state: import
       login_host: "{{ MYSQL_HOST }}"
       login_user: root
       login_password: "{{ login_password }}"
-      target: "{{ item }}" 
+      target: "{{ item }}"
   loop:
     - /app/db/schema.sql
     - /app/db/app-user.sql 
     - /app/db/master-data.sql
 
-- name: start and enable shipping
+- name: restarting the shipping
   ansible.builtin.service:
-     name: shipping 
-     state: restarted
-     enabled: yes            
+      state: restarted
+      name: shipping           
