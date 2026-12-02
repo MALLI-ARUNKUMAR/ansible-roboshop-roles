@@ -6,7 +6,7 @@
     ansible.builtin.command: mvn clean package 
     args:
         chdir: /app
-  - name: moving the filr
+  - name: moving the file
     ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar  
     args:
         chdir: /app 

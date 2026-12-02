@@ -10,13 +10,21 @@
   ansible.builtin.import_role:
     name: common
     tasks_from: system-setup.yaml
+- name: installing the client packages
+    ansible.builtin.dnf:
+      name: mysql
+      state: present
+- name: install python mysql dependencies
+  ansible.builtin.dnf:
+      name: python3-PyMySQL
+      state: present    
 - name: load the database
   community.mysql.mysql_db:
       name: all
       state: import
       login_host: "{{ MYSQL_HOST }}"
       login_user: root
-      login_password: "{{ login_password }}"
+      login_password: RoboShop@1
       target: "{{ item }}"
   loop:
     - /app/db/schema.sql
@@ -26,4 +34,4 @@
 - name: restarting the shipping
   ansible.builtin.service:
       state: restarted
-      name: shipping           
+      name: shipping
