@@ -1,0 +1,40 @@
+- name: app-setup
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: app-setup.yaml
+
+- name: java-setup
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: java-setup.yaml
+
+- name: system-setup
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: systemd-setup.yaml 
+
+- name: installing the client packages
+  ansible.builtin.dnf:
+      name: mysql
+      state: present
+- name: install python mysql dependencies
+  ansible.builtin.dnf:
+      name: python3-PyMySQL
+      state: present    
+- name: load the database
+  community.mysql.mysql_db:
+      name: all
+      state: import
+      login_host: "{{ MYSQL_HOST }}"
+      login_user: root
+      login_password: "RoboShop@1"
+      target: "{{ item }}"
+  loop:
+    - /app/db/schema.sql
+    - /app/db/app-user.sql 
+    - /app/db/master-data.sql
+
+- name: restarting the {{ component }}
+  ansible.builtin.service:
+      state: restarted
+      name: "{{ component }} "    
