@@ -8,9 +8,10 @@ hostnames:
 filters:
   tag:Name: mongodb-dev
   instance-state-name : running
+
 keyed_groups:
 # This creates host groups based on architecture.
-- prefix: arch
+- prefix: " "
   key: mongodb
 
 compose:
