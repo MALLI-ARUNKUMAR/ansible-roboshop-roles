@@ -6,10 +6,10 @@
   - name: systemdemonreload
     ansible.builtin.systemd_service:
       daemon_reload: true
-  - name: start and enable the {{ component }} services
+  - name: restart and enable the {{ component }} services
     ansible.builtin.service:
       tags: 
       - deployment
-      state: started
+      state: restarted
       name: "{{ component }}"
       enabled: yes 
