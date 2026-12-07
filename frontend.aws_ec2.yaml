@@ -1,5 +1,8 @@
 plugin: amazon.aws.aws_ec2
 regions:
-- us-east-1a
+- us-east-1
+filters:
+  instance-state-name: running
+  availability-zone: us-east-1a
 hostnames:
 - private-ip-address
