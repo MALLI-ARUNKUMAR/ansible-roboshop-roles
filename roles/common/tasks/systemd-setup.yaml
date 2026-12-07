@@ -8,6 +8,8 @@
       daemon_reload: true
   - name: start and enable the {{ component }} services
     ansible.builtin.service:
+      tags: 
+      - deployment
       state: started
       name: "{{ component }}"
       enabled: yes 
