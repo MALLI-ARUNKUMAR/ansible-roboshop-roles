@@ -9,10 +9,8 @@ filters:
   tag:Name: mongodb-dev
   instance-state-name : running
 
-keyed_groups:
-# This creates host groups based on architecture.
-- prefix: " "
-  key: mongodb
+groups:
+  mongodb: tags.Name == 'mongodb-dev'
 
 compose:
   ansible_host: private_ip_addres
