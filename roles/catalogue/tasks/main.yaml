@@ -11,7 +11,10 @@
     tasks_from: nodejs.yaml
 
 - name: system-setup
-  ansible.builtin.import_role:
+  tags: 
+  - deployment
+  ansible.builtin.include_role:
+  #ansible.builtin.import_role:
     name: common
     tasks_from: systemd-setup.yaml    
 
