@@ -6,5 +6,5 @@ hostnames:
 - private-ip-address
 
 filters:
-  tag:Environment: mongodb-dev
+  tag:Name: mongodb-dev
   instance-state-name : running
