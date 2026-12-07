@@ -21,6 +21,7 @@
       replace: '0.0.0.0'  
 
   - name: Restart the MongoDB service
+    throttle: 2
     ansible.builtin.service:
       name: mongod
       state: restarted    
